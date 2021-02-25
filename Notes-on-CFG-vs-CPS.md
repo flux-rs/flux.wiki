@@ -61,10 +61,10 @@ fn abs(_1: i32) -> {i32 | v >= 0} {
 
 This is the naive translation into CPS from the CFG. Not surprisingly it looks almost identical to the CFG but with fancier syntax.
 Differences are:
-* Let bindings declare a lexical scope. This program doesn't take advantage and all locals are declared at the top level.
+* Let bindings define a lexical scope. This program doesn't take advantage and all locals are declared at the top level.
 * It uses `if then else` instead of `switchInt` which can contain extra statements in branches and does not
 need to jump right away to another continuation. This program doesn't take advantage of this.
-* `letcont` also declares a lexical scope but this program doesn't exploit it as all continuation are declared to be mutually recursive at the top level.
+* `letcont` also defines a lexical scope but this program doesn't exploit it as all continuation are declared to be mutually recursive at the top level.
 
 ```rust
 fn abs(g0: int; _1: own(g0)) ret k6(g1: {int | V >= 0}; ;own(g1)) =
@@ -169,13 +169,15 @@ fn abs(g0: int; _1: own(g0)) ret k6(g1: {int | V >= 0}; ;own(g1)) =
   jump k0()
 ```
 
-## Constraints
+## Generated VCs
+
+These are the VCs generated for CPS Take 1, 2 and 3 respectively.
 
 ```smt
 (var $k1 ((int) (int) (int)))
 (var $k2 ((int) (int) (int)))
-(var $k3 ((int) (int) (int)))
 (var $k0 ((int) (int) (int)))
+(var $k3 ((int) (int) (int)))
 (constraint
   (forall ((l0 int) (true))
     (and
@@ -270,9 +272,82 @@ fn abs(g0: int; _1: own(g0)) ret k6(g1: {int | V >= 0}; ;own(g1)) =
       ((true)))))
 ```
 
-```
+```smt
 (var $k0 ((int) (int) (int)))
 (var $k1 ((int) (int) (int)))
+(constraint
+  (forall ((l0 int) (true))
+    (and
+      (forall ((l21 int) ((true)))
+        (and
+          (forall ((l22 int) ((true)))
+            (and
+              (forall ((l23 int) ((true)))
+                (and
+                  (forall ((l24 int) ((true)))
+                    (and
+                      (forall ((l1 int) ((true)))
+                        (forall ((l2 int) ($k0 l2 l0 l1))
+                          (forall ((l3 int) ((true)))
+                            (forall ((l4 int) ((true)))
+                              (forall ((l5 int) ((true)))
+                                (and
+                                  (forall ((l25 int) ((l25 = l2)))
+                                    (and
+                                      (forall ((l26 int) ((true)))
+                                        (forall ((l27 bool) ((l27 <=> (l25 < 0))))
+                                          (and
+                                            (forall ((_ int) (l27))
+                                              (and
+                                                (forall ((l28 int) ((l28 = l2)))
+                                                  (and
+                                                    (forall ((l29 int) ((true)))
+                                                      (forall ((l30 int) ((l30 = -l28)))
+                                                        (and
+                                                          ((true))
+                                                          (forall ((v int) ((v = l30)))
+                                                            (tag ($k1 v l0 l1) "($k1 v l0 l1)"))
+                                                          ((true))
+                                                          ((true))
+                                                          ((true)))))
+                                                    ((true))))
+                                                ((true))))
+                                            (forall ((_ int) ((not l27)))
+                                              (and
+                                                ((true))
+                                                (forall ((v int) ((v = l2)))
+                                                  (tag ($k1 v l0 l1) "($k1 v l0 l1)"))
+                                                ((true))
+                                                ((true))
+                                                ((true)))))))
+                                      ((true))))
+                                  ((true))))))))
+                      (forall ((l6 int) ((true)))
+                        (forall ((l7 int) ($k1 l7 l0 l6))
+                          (forall ((l8 int) ((true)))
+                            (forall ((l9 int) ((true)))
+                              (forall ((l10 int) ((true)))
+                                (and
+                                  (forall ((l31 int) ((l31 = l7)))
+                                    (forall ((v int) ((v = l31)))
+                                      (tag ((v >= 0)) "((v >= 0))")))
+                                  ((true))))))))
+                      (and
+                        ((true))
+                        (forall ((v int) ((v = l0)))
+                          (tag ($k0 v l0 l21) "($k0 v l0 l21)"))
+                        ((true))
+                        ((true))
+                        ((true)))))
+                  ((true))))
+              ((true))))
+          ((true))))
+      ((true)))))
+```
+
+```smt
+(var $k1 ((int) (int) (int)))
+(var $k0 ((int) (int) (int)))
 (constraint
   (forall ((l0 int) (true))
     (and
