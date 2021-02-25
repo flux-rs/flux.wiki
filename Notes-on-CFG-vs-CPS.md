@@ -103,7 +103,7 @@ fn abs(g0: int; _1: own(g0)) ret k6(g1: {int | V >= 0}; ;own(g1)) =
 
 ## CPS - Take 2
 
-One thing to note is that continuations `k1` and `k2` are redundant and can be "inlined" in the branches of the `case of` resulting
+One thing to note is that continuations `k1` and `k2` are redundant and can be "inlined" in the branches of the `of then else` resulting
 in the following program which needs to check for fewer jumps and hence it generates a smaller VC. This observation is equivalent to the fact that in the CFG one only needs to check jumping to a continuation at join points, i.e., nodes with more than one
 incoming edge. To generate this optimized CPS program from the CFG one would need to look at the dominator tree, which can, in turn, be
 used to implement the same optimization directly in the CFG. In a way, when translating to CPS one pays the price by making the
